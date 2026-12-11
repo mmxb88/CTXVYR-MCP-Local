@@ -1,0 +1,20 @@
+Metadata-Version: 2.4
+Name: ctxvyr
+Version: 0.1.0a6.post4
+Summary: Experimental local cognitive journal and advisory context tools
+Author: Maher Daoud Brikci
+License-Expression: MIT
+Project-URL: Repository, https://github.com/mmxb88/CTXVYR-public
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Dynamic: license-file
+
+# CTXVYR
+
+Public local experimental read-only MCP over stdio. Start with `ctxvyr mcp` and call
+`describe`, then `lookup` with `{"keys":["example"]}` on the built-in fictional sample.
+Use explicit session configuration to open a real local journal. Invalid configuration is rejected.
+No remote endpoint, billing or network service is included.
+
+mcp-name: io.github.mmxb88/ctxvyr

@@ -1,0 +1,6 @@
+Qualification locale CTXVYR R119 Glama
+Wheel SHA-256: 61fbaa770d322762c55c674aa82cf656640e6b488ba830c87785dc29b9a1aeb4
+Wheel RECORD checked; all 52 wheel files match byte for byte, including 46 Python modules and the MIT license.
+Docker build exit 0. Both MCP 2026-07-28 and 2025-11-25: four tools discovered and one fictional lookup accepted; exit 0 each.
+Run without network or published ports, read-only filesystem with bounded /tmp tmpfs, uid/gid 65532, dropped capabilities.
+No GitHub or Glama publication; candidate for source indexing only.

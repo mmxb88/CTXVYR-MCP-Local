@@ -1,0 +1,2 @@
+[console_scripts]
+ctxvyr = aco.cli:main
