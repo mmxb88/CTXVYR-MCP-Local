@@ -30,3 +30,5 @@ Add this table to the Codex MCP configuration and replace the paths and reposito
 Request resume_pull_request with the pull request number. Save the returned revision when validating a client installation.
 
 After a new commit, check that previous_revision still matches the first observation and that revision_changed is true. Review the CI results attached to the current revision.
+
+On Windows, two independent Codex app-server sessions observed commits c4d5e46 and bb38748 on PR 1. The second call returned the first revision and revision_changed=true. The PR had no CI checks and returned review_required.
