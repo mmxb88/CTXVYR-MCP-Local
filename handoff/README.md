@@ -18,3 +18,13 @@ Set CTXVYR_HISTORY_DIR to an absolute private directory owned by your OS account
 The journal stores commit IDs, check names, results and links locally. Identical observations are deduplicated. Restrict directory access when using private repositories. To erase local history, stop both clients and remove the dedicated history directory. Omitting CTXVYR_HISTORY_DIR keeps stateless operation. An explicit previous_revision overrides the comparison baseline.
 
 [Report feedback](https://github.com/mmxb88/CTXVYR-MCP-Local/issues)
+## Codex configuration
+
+Add this table to the Codex MCP configuration and replace the paths and repository. Use the same private history directory for the second client.
+
+    [mcp_servers.ctxvyr_handoff]
+    command = "C:/tools/ctxvyr/.venv/Scripts/python.exe"
+    args = ["C:/tools/ctxvyr/handoff/server.py"]
+    env = { CTXVYR_REPO = "mmxb88/CTXVYR-MCP-Local", CTXVYR_HISTORY_DIR = "C:/Users/YOU/ctxvyr-history" }
+
+Request resume_pull_request with the pull request number. Save the returned revision when validating a client installation.
