@@ -1,0 +1,32 @@
+name: Pilote CTXVYR Handoff
+description: Participer au pilote gratuit ou transmettre des résultats agrégés.
+title: "[Pilote Handoff] "
+body:
+  - type: markdown
+    attributes:
+      value: "Ce formulaire est public. Un pseudonyme GitHub suffit. Gardez les noms de clients, dépôts privés, SHA, journaux et coordonnées dans votre équipe. [Protocole du pilote](https://github.com/mmxb88/CTXVYR-MCP-Local/blob/main/handoff/PILOTE.md)"
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Étape
+      options:
+        - Je souhaite participer
+        - Installation bloquée
+        - Essai terminé
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Environnement
+      description: Indiquez le système, les clients MCP et le nombre de participants.
+  - type: textarea
+    id: measurements
+    attributes:
+      label: Résultats ou difficulté
+      description: "Pour chaque essai, indiquez la méthode, les secondes jusqu’à la décision et si la décision était correcte. Signalez aussi les fausses validations et les alertes inutiles."
+  - type: textarea
+    id: value
+    attributes:
+      label: Suite souhaitée
+      description: "Votre équipe souhaiterait-elle continuer ? Si une offre payante vous intéresse, indiquez la fonction indispensable, un budget mensuel indicatif et la devise."

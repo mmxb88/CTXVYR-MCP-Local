@@ -11,3 +11,5 @@ The wheel's embedded MIT license is preserved. SOURCE-SHA256 lists the unmodifie
 ## GitHub pull request handoff
 
 [Install the separate local handoff preview](handoff/README.md) to inspect a pull request, compare revisions and see CI evidence.
+
+[Participer au pilote gratuit / Join the free team pilot](handoff/PILOTE.md).
