@@ -11,8 +11,10 @@ Install Python 3.12 and GitHub CLI. Authenticate with gh auth login using an acc
 
 On Linux or macOS use .venv/bin/python. Configure your MCP client with the absolute interpreter and script paths. Example for a client using mcpServers:
 
-    {"mcpServers":{"ctxvyr-handoff":{"command":"C:/tools/ctxvyr/.venv/Scripts/python.exe","args":["C:/tools/ctxvyr/handoff/server.py"],"env":{"CTXVYR_REPO":"mmxb88/CTXVYR-public"}}}}
+    {"mcpServers":{"ctxvyr-handoff":{"command":"C:/tools/ctxvyr/.venv/Scripts/python.exe","args":["C:/tools/ctxvyr/handoff/server.py"],"env":{"CTXVYR_REPO":"mmxb88/CTXVYR-public","CTXVYR_HISTORY_DIR":"C:/Users/YOU/ctxvyr-history"}}}}
 
-Ask your assistant to call resume_pull_request for PR 3. Save the revision in your handoff notes and pass it as previous_revision next time. Change CTXVYR_REPO to your own repository. This standalone local preview reads GitHub on demand. It does not store a journal or provide a hosted subscription.
+Set CTXVYR_HISTORY_DIR to an absolute private directory owned by your OS account. Point both clients at the same directory and repository. Ask the first client to resume PR 3, close it, then ask the second to resume PR 3. The second response includes the previous revision and observed CI results. If the head moved, revision_changed is true. The first read has no previous observation.
+
+The journal stores commit IDs, check names, results and links locally. Identical observations are deduplicated. Restrict directory access when using private repositories. To erase local history, stop both clients and remove the dedicated history directory. Omitting CTXVYR_HISTORY_DIR keeps stateless operation. An explicit previous_revision overrides the comparison baseline.
 
 [Report feedback](https://github.com/mmxb88/CTXVYR-MCP-Local/issues)

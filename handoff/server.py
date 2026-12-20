@@ -5,6 +5,7 @@ import re
 import subprocess
 
 from mcp.server.fastmcp import FastMCP
+from history import record, utc_now
 
 server = FastMCP("CTXVYR GitHub Handoff")
 
@@ -17,6 +18,7 @@ def resume_pull_request(number: int, previous_revision: str = "") -> dict[str, o
         raise ValueError("Set CTXVYR_REPO to owner/repository and supply a positive PR number.")
     if previous_revision and not re.fullmatch(r"[0-9a-fA-F]{40}", previous_revision):
         raise ValueError("Use the full previous commit SHA.")
+    started = utc_now()
     fields = "number,title,url,state,headRefOid,closingIssuesReferences,statusCheckRollup"
     result = subprocess.run(
         ["gh", "pr", "view", str(number), "-R", "github.com/" + repo, "--json", fields],
@@ -33,7 +35,7 @@ def resume_pull_request(number: int, previous_revision: str = "") -> dict[str, o
             "url": item.get("detailsUrl") or item.get("targetUrl"),
         })
     passed = bool(checks) and all(c["result"] == "SUCCESS" for c in checks)
-    return {
+    response = {
         "pull_request": pr["url"], "title": pr["title"], "state": pr["state"],
         "revision": pr["headRefOid"], "linked_issues": pr["closingIssuesReferences"],
         "observed_checks": checks,
@@ -44,7 +46,18 @@ def resume_pull_request(number: int, previous_revision: str = "") -> dict[str, o
     }
 
 
+    root = os.environ.get("CTXVYR_HISTORY_DIR")
+    if root:
+        prior = record(root, repo, number, response, started)
+        if prior and not previous_revision:
+            response["previous_revision"] = prior["revision"]
+            response["revision_changed"] = prior["revision"] != response["revision"]
+        response["previous_observation"] = prior
+    return response
+
+
 if __name__ == "__main__":
     server.run()
+
 
 
