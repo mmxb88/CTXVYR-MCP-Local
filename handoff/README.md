@@ -32,3 +32,5 @@ Request resume_pull_request with the pull request number. Save the returned revi
 After a new commit, check that previous_revision still matches the first observation and that revision_changed is true. Review the CI results attached to the current revision.
 
 On Windows, two independent Codex app-server sessions observed commits c4d5e46 and bb38748 on PR 1. The second call returned the first revision and revision_changed=true. The PR had no CI checks and returned review_required.
+
+Cline core 0.2.3 (default MCP client and manager) then read commit be1ca71, recovered bb38748 from the same journal and flagged the change. This test called the client engines directly on one machine. The graphical interfaces and model-selected tool invocation were outside its scope.
