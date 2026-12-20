@@ -18,3 +18,19 @@ Set CTXVYR_HISTORY_DIR to an absolute private directory owned by your OS account
 The journal stores commit IDs, check names, results and links locally. Identical observations are deduplicated. Restrict directory access when using private repositories. To erase local history, stop both clients and remove the dedicated history directory. Omitting CTXVYR_HISTORY_DIR keeps stateless operation. An explicit previous_revision overrides the comparison baseline.
 
 [Report feedback](https://github.com/mmxb88/CTXVYR-MCP-Local/issues)
+## Codex configuration
+
+Add this table to the Codex MCP configuration and replace the paths and repository. Use the same private history directory for the second client.
+
+    [mcp_servers.ctxvyr_handoff]
+    command = "C:/tools/ctxvyr/.venv/Scripts/python.exe"
+    args = ["C:/tools/ctxvyr/handoff/server.py"]
+    env = { CTXVYR_REPO = "mmxb88/CTXVYR-MCP-Local", CTXVYR_HISTORY_DIR = "C:/Users/YOU/ctxvyr-history" }
+
+Request resume_pull_request with the pull request number. Save the returned revision when validating a client installation.
+
+After a new commit, check that previous_revision still matches the first observation and that revision_changed is true. Review the CI results attached to the current revision.
+
+On Windows, two independent Codex app-server sessions observed commits c4d5e46 and bb38748 on PR 1. The second call returned the first revision and revision_changed=true. The PR had no CI checks and returned review_required.
+
+Cline core 0.2.3 (default MCP client and manager) then read commit be1ca71, recovered bb38748 from the same journal and flagged the change. This test called the client engines directly on one machine. The graphical interfaces and model-selected tool invocation were outside its scope.
