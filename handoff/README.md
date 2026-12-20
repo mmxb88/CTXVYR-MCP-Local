@@ -28,3 +28,5 @@ Add this table to the Codex MCP configuration and replace the paths and reposito
     env = { CTXVYR_REPO = "mmxb88/CTXVYR-MCP-Local", CTXVYR_HISTORY_DIR = "C:/Users/YOU/ctxvyr-history" }
 
 Request resume_pull_request with the pull request number. Save the returned revision when validating a client installation.
+
+After a new commit, check that previous_revision still matches the first observation and that revision_changed is true. Review the CI results attached to the current revision.
