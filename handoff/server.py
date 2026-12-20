@@ -5,6 +5,7 @@ import re
 import subprocess
 
 from mcp.server.fastmcp import FastMCP
+from check_review import review_checks
 from history import record, utc_now
 
 server = FastMCP("CTXVYR GitHub Handoff")
@@ -46,6 +47,7 @@ def resume_pull_request(number: int, previous_revision: str = "") -> dict[str, o
     }
 
 
+    prior = None
     root = os.environ.get("CTXVYR_HISTORY_DIR")
     if root:
         prior = record(root, repo, number, response, started)
@@ -53,11 +55,12 @@ def resume_pull_request(number: int, previous_revision: str = "") -> dict[str, o
             response["previous_revision"] = prior["revision"]
             response["revision_changed"] = prior["revision"] != response["revision"]
         response["previous_observation"] = prior
+    review = review_checks(checks, prior, previous_revision)
+    response["ci_review"] = review
+    if review["no_longer_observed"] or review["ambiguous_names"]:
+        response["assessment"] = "review_required"
     return response
 
 
 if __name__ == "__main__":
     server.run()
-
-
-

@@ -34,3 +34,8 @@ After a new commit, check that previous_revision still matches the first observa
 On Windows, two independent Codex app-server sessions observed commits c4d5e46 and bb38748 on PR 1. The second call returned the first revision and revision_changed=true. The PR had no CI checks and returned review_required.
 
 Cline core 0.2.3 (default MCP client and manager) then read commit be1ca71, recovered bb38748 from the same journal and flagged the change. This test called the client engines directly on one machine. The graphical interfaces and model-selected tool invocation were outside its scope.
+## Review changed CI evidence
+
+Ask “Which checks need my attention since the last handoff?” after calling resume_pull_request. The ci_review field shows newly failing checks that passed in the comparison observation, other current checks without a successful result, and checks no longer visible. Each entry retains its source link when GitHub supplies one. For example, if build passed on A and fails on B while lint disappears, build appears in regressed and lint in no_longer_observed.
+
+Comparisons use the last saved observation, including changes on the same commit. On first use or when an explicit baseline commit differs from the saved observation, baseline_available is false and current problems are still reported. Duplicate or missing names appear in ambiguous_names and require manual review. GitHub can return a partial set of checks; this summary covers the observed checks and cannot establish branch protection requirements.
