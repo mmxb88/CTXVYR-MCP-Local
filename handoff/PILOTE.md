@@ -24,3 +24,5 @@ Si vous répétez l’essai, inversez l’ordre des méthodes sur deux autres PR
 ## Partager le résultat
 
 [Envoyer un retour public agrégé](https://github.com/mmxb88/CTXVYR-MCP-Local/issues/new?template=handoff-pilot.yml). Précisez si vous utiliseriez le produit la semaine prochaine, quelle fonction vous manque et quel budget mensuel votre équipe envisagerait. Participer est gratuit et ne déclenche aucun abonnement.
+
+[English pilot guide](PILOT.md)
